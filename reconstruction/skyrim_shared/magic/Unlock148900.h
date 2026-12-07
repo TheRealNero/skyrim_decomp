@@ -2,8 +2,8 @@
 // Code origin: original, from the pinned image listing; names from community declarations.
 // Unlock148900: GUESS(low) STANDIN; the PDB owner is Effect
 // Unlock148900::GetArea, Unlock148900::effectItem, Unlock148900::baseEffect, EffectItem, EffectSetting: CRASHLOGGER_PDB(59818@2026.10.24)
-// EffectItem::magnitude, EffectItem::area, EffectSetting::kNoAreaBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EffectSetting::flags: GUESS(low)
+// EffectItem::magnitude, EffectItem::area, EffectSetting::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectSetting::kNoAreaBit: GUESS(low); bit index of the community kNoArea flag
 #pragma once
 
 #include <cstddef>

@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // 0x148900 Unlock148900::GetArea
+// CI hash: 0x148900 ?GetArea@Unlock148900@@QEBAIXZ
 // Cookbook: 0x148900 16
 // Adapted bodies: none
 #include "Unlock148900.h"
