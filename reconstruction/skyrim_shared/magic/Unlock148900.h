@@ -1,18 +1,38 @@
-// Source exposure: binary-analysis
-// Unlock148900: GUESS(low) STANDIN; original owner is unknown
-// Function148900: GUESS(low); provisional entry name
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing; names from community declarations.
+// Unlock148900: GUESS(low) STANDIN; the PDB owner is Effect
+// Unlock148900::GetArea, Unlock148900::effectItem, Unlock148900::baseEffect, EffectItem, EffectSetting: CRASHLOGGER_PDB(59818@2026.10.24)
+// EffectItem::magnitude, EffectItem::area, EffectSetting::kNoAreaBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectSetting::flags: GUESS(low)
 #pragma once
-#include <cstdint>
+
 #include <cstddef>
-struct BaseEffect148900 {
+#include <cstdint>
+
+struct EffectSetting {
+    static constexpr std::uint32_t kNoAreaBit = 11;  // kNoArea = 1 << 11
+
     std::uint64_t unk00[13];
     std::uint32_t flags;
 };
-inline bool TestFlag(std::uint32_t bits, std::uint32_t index) { return ((bits >> index) & 1) != 0; }
+
+static_assert(offsetof(EffectSetting, flags) == 0x68, "EffectSetting::flags offset mismatch");
+
+struct EffectItem {
+    std::uint32_t magnitude;
+    std::uint32_t area;
+};
+
+static_assert(offsetof(EffectItem, area) == 0x04, "EffectItem::area offset mismatch");
 
 class Unlock148900 {
 public:
-    std::uint32_t magnitude, area, duration, unk0c;
-    BaseEffect148900* baseEffect;
-    std::uint32_t Function148900();
+    EffectItem effectItem;
+    std::uint32_t unk08;
+    std::uint32_t unk0C;
+    EffectSetting* baseEffect;
+
+    std::uint32_t GetArea() const;
 };
+
+static_assert(offsetof(Unlock148900, baseEffect) == 0x10, "Unlock148900::baseEffect offset mismatch");
